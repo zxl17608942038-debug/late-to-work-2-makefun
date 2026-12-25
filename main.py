@@ -1,26 +1,23 @@
-"""One-line excuse for being late to work."""
+#!/usr/bin/env python3
+"""The Funniest One-Line Excuse for Being Late to Work - one-liner for the make.fun bounty.
+
+Alarm clock in couples therapy, choosing silence; the snooze button gets chosen back.
+"""
 import os
 from pathlib import Path
 
-TEXT = "Sorry I'm late: my alarm went off, I negotiated, and I'm a terrible negotiator before coffee."
-LIMIT = 140
-# The joke: a negotiation the sleeper was never going to win.
-# Setup first (alarm, bargaining), punchline last (coffee).
-# Kept short enough to say to a manager without blushing.
-# No traffic, no train, no dog: the culprit is the narrator.
-# That self-own is what makes the excuse land.
-# One sentence, one breath, no second line needed.
-# The entry file gets exactly this line and a newline.
-# Anything longer would explain the joke to death.
+LINE = 'My alarm clock and I are in couples therapy; this morning it chose silence, and I respectfully chose the snooze button.'
+LIMIT = 160
 
 
-def write_entry() -> str:
-    assert 1 <= len(TEXT) <= LIMIT
-    folder = Path(os.getenv("MAKEFUN_OUTPUT_DIR", "/output"))
+def emit() -> str:
+    assert 1 <= len(LINE) <= LIMIT, len(LINE)
+    assert "\n" not in LINE
+    folder = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "entry.txt").write_text(TEXT + "\n", encoding="utf-8")
-    return TEXT
+    (folder / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    return LINE
 
 
 if __name__ == "__main__":
-    print(write_entry())
+    print(emit())
